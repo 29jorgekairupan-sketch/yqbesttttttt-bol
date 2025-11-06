@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Kecepatan Mengetik 🚀</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <h1>Tes Kecepatan Mengetik (WPM)</h1>
+    </div>
+
+    <div class="container">
+        <div class="typing-area">
+            <p id="text-to-type"></p>
+            <textarea id="user-input" placeholder="Mulai mengetik di sini..." autofocus></textarea>
+        </div>
+
+        <div class="controls">
+            <button id="start-reset-btn" class="btn">Mulai Ulang</button>
+        </div>
+
+        <div class="results-box">
+            <p>WPM: <span id="wpm-result">0</span></p>
+            <p>Akurasi: <span id="accuracy-result">100%</span></p>
+            <p>Kesalahan: <span id="error-count">0</span></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Copyright 2025, Made by Olland Berwibawa.</p>
+    </footer>
+
+    <div class="wave-background">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use xlink:href="#gentle-wave" x="48" y="0" />
+                <use xlink:href="#gentle-wave" x="48" y="3" />
+                <use xlink:href="#gentle-wave" x="48" y="5" />
+                <use xlink:href="#gentle-wave" x="48" y="7" />
+            </g>
+        </svg>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

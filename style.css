@@ -1,0 +1,227 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #28a745;
+    --background-light: #f4f7f6;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --error-color: #dc3545;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    position: relative; /* Penting untuk posisi gelombang */
+    overflow-x: hidden;
+}
+
+/* --- Animasi Gelombang Latar Belakang --- */
+.wave-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1; /* Pastikan di bawah konten */
+    opacity: 0.6;
+}
+
+.waves {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 15vh;
+    min-height: 100px;
+    max-height: 150px;
+}
+
+.parallax > use {
+    animation: move-wave 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+
+.parallax > use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 7s;
+    fill: rgba(0, 123, 255, 0.7); /* Warna gelombang 1 */
+}
+
+.parallax > use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 10s;
+    fill: rgba(0, 123, 255, 0.5); /* Warna gelombang 2 */
+}
+
+.parallax > use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 13s;
+    fill: rgba(0, 123, 255, 0.3); /* Warna gelombang 3 */
+}
+
+.parallax > use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 20s;
+    fill: rgba(0, 123, 255, 0.1); /* Warna gelombang 4 */
+}
+
+@keyframes move-wave {
+    0% {
+        transform: translate3d(-90px, 0, 0);
+    }
+    100% {
+        transform: translate3d(85px, 0, 0);
+    }
+}
+/* -------------------------------------- */
+
+.header {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    background-color: var(--card-background);
+    padding: 30px;
+    margin: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+    flex-grow: 1; /* Konten tumbuh agar footer di bawah */
+}
+
+.typing-area {
+    margin-bottom: 20px;
+    text-align: left;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 100px;
+    background-color: #fafafa;
+}
+
+#text-to-type {
+    font-size: 1.5em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    white-space: normal; /* Pastikan teks membungkus */
+}
+
+#text-to-type .correct {
+    color: var(--secondary-color);
+}
+
+#text-to-type .incorrect {
+    color: var(--error-color);
+    text-decoration: underline;
+}
+
+#text-to-type .current {
+    background-color: #fffacd; /* Highlight kuning untuk karakter saat ini */
+    border-radius: 2px;
+}
+
+#user-input {
+    width: 100%;
+    height: 100px;
+    padding: 15px;
+    font-size: 1.2em;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#user-input:focus {
+    border-color: var(--secondary-color);
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.results-box {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background-color: #e9ecef;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.results-box span {
+    color: var(--primary-color);
+    font-size: 1.2em;
+    margin-left: 5px;
+}
+
+/* --- Footer --- */
+footer {
+    width: 100%;
+    padding: 10px 0;
+    text-align: center;
+    background-color: #333;
+    color: white;
+    margin-top: auto; /* Mendorong footer ke bawah */
+}
+
+/* --- Responsif (Untuk layar kecil) --- */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    #text-to-type {
+        font-size: 1.2em;
+    }
+
+    #user-input {
+        font-size: 1em;
+    }
+
+    .results-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
